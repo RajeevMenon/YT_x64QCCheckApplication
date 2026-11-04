@@ -110,8 +110,9 @@
                     If MainForm.CurrentCheckPoint.MakeUserInputAction.UserInputSaveTableName = "QR_CHECK" Then 'DLM QR Label. Here connectionstring is empty
                         Dim CheckString = "MFR:YOKOGAWA;CAT:EXT S/N;S/N:"
                         Dim CheckString_New = "https://autoid.yokogawa.com/00/"
-                        If InputTextBox.Text.Trim.ToUpper Like (CheckString.ToUpper & MainForm.CustOrd.SERIAL_NO.ToUpper) Or
-                            InputTextBox.Text.Trim.ToUpper Like (CheckString_New.ToUpper & MainForm.CustOrd.SERIAL_NO.ToUpper) Then
+                        Dim SerialNo As String = MainForm.CustOrd.SERIAL_NO.ToUpper
+                        If (CheckString.ToUpper & SerialNo.ToUpper) Like InputTextBox.Text.Trim.ToUpper & "*" Or
+                            (CheckString_New.ToUpper & SerialNo.ToUpper) Like InputTextBox.Text.Trim.ToUpper & "*" Then
                             InputTextBox.BackColor = Color.Green
                             InputTextBox.Refresh()
                             Sql(0) = $"UPDATE cust_ord SET DLM_QR='{InputTextBox.Text.Trim}' WHERE INDEX_NO='{MainForm.CustOrd.INDEX_NO}';"
