@@ -111,8 +111,11 @@
                         Dim CheckString = "MFR:YOKOGAWA;CAT:EXT S/N;S/N:"
                         Dim CheckString_New = "https://autoid.yokogawa.com/00/"
                         Dim SerialNo As String = MainForm.CustOrd.SERIAL_NO.ToUpper
-                        If (CheckString.ToUpper & SerialNo.ToUpper) Like InputTextBox.Text.Trim.ToUpper & "*" Or
-                            (CheckString_New.ToUpper & SerialNo.ToUpper) Like InputTextBox.Text.Trim.ToUpper & "*" Then
+                        Dim scanned = InputTextBox.Text.Trim().ToUpper()
+
+                        If (CheckString.ToUpper & SerialNo.ToUpper) Like scanned & "*" Or
+                            (CheckString_New.ToUpper & SerialNo.ToUpper) Like scanned & "*" Then
+
                             InputTextBox.BackColor = Color.Green
                             InputTextBox.Refresh()
                             Sql(0) = $"UPDATE cust_ord SET DLM_QR='{InputTextBox.Text.Trim}' WHERE INDEX_NO='{MainForm.CustOrd.INDEX_NO}';"
