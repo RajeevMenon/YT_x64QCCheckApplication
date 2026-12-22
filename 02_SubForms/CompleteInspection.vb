@@ -100,10 +100,10 @@ UpdateResult:
                 If My.Settings.Station = "PACKING" Then
                     If Not IsDate(MainForm.CustOrd.ACTUAL_FINISH_DATE) Then
                         'Check if Images are taken for evidence
-                        If System.IO.Directory.GetFiles(Link.EvidenceImagePath, MainForm.CustOrd.INDEX_NO & "*").Count = 0 Then
-                            WMsg.Message = "Take pictures of Packing Box contents!"
-                            WMsg.ShowDialog()
-                        End If
+                        'If System.IO.Directory.GetFiles(Link.EvidenceImagePath, MainForm.CustOrd.INDEX_NO & "*").Count = 0 Then
+                        '    WMsg.Message = "Take pictures of Packing Box contents!"
+                        '    WMsg.ShowDialog()
+                        'End If
 
                         'Set Actual finish date
                         Dim FinishDate As String = Date.Today.ToString("yyyy-MM-dd")
